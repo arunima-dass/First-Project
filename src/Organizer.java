@@ -1,3 +1,10 @@
+/**
+ * Notes Organizer: sorts messy notes from inbox.txt into topics (defined in topics.txt) by keyword, and writes the result to organized.txt.
+ * @author Arunima Dass
+ * @version 1.1
+ */
+
+
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
@@ -25,16 +32,20 @@ public class Organizer {
 
     static Map<String, List<String>> loadTopics(String fileName) throws IOException {
         checkFileExists(fileName);
+        // Use LinkedHashMap to preserve the order of topics as they appear in the file. 
+        // The order of topics is important for the output, as we want to maintain the same order in organized.txt.
         Map<String, List<String>> topics = new LinkedHashMap<>();
         for (String line : Files.readAllLines(Paths.get(fileName))) {
             if (line.isBlank())
                 continue;
+            // Limit the split to 2 parts to avoid splitting keywords that may contain colons.
             String[] parts = line.split(":", 2);
             if (parts.length < 2)
                 continue;
             String topic = parts[0].trim();
             List<String> keywords = new ArrayList<>();
             for (String word : parts[1].split(",")) {
+                // skip blank keywords and trim whitespace, also convert to lowercase for case-insensitive matching
                 if (!word.isBlank()) {
                     keywords.add(word.trim().toLowerCase());
                 }
@@ -44,6 +55,9 @@ public class Organizer {
         return topics;
     }
 
+    // Returns the first topic that matches a keyword in the note, or "Uncategorized" if no match is found.
+    // The search is case-insensitive, as both the note and keywords are converted to lowercase.
+    // Keep in mind that the order of topics matters, as the first matching topic will be returned.
     static String findTopic(String note, Map<String, List<String>> topics) {
         String lower = note.toLowerCase();
         for (String topic : topics.keySet()) {
@@ -55,7 +69,9 @@ public class Organizer {
         }
         return "Uncategorized";
     }
-
+    
+    // Sorts the notes into topics based on keywords, preserving the order of topics as they appear in the topics map.
+    // Uncategorized are always placed at the end of the sorted map, regardless of their order in the topics map.
     static Map<String, List<String>> sortNotes(List<String> notes, Map<String, List<String>> topics) {
         Map<String, List<String>> sorted = new LinkedHashMap<>();
         for (String topic : topics.keySet()) {
@@ -83,6 +99,7 @@ public class Organizer {
         Files.write(Paths.get(fileName), lines);
     }
 
+    // Checks if the specified file exists, and exits the program with an error message if it does not.
     static void checkFileExists(String fileName) {
         if (!Files.exists(Paths.get(fileName))) {
             System.out.println("Error: can't find " + fileName);
