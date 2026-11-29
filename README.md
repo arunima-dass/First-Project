@@ -113,4 +113,4 @@ Features were planned using an [Eisenhower Matrix](MATRIX.md).
 - A `#tag` must match the full topic name, like `#Movies/Shows`
 
 ## Demo
-[Video walkthrough](link_here)
+[Video walkthrough](https://youtu.be/ZyCyG7IQGgA)
