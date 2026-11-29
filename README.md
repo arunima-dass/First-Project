@@ -93,6 +93,7 @@ Organized 8 notes into organized.txt
 ```
 
 ## Roadmap
+Features were planned using an [Eisenhower Matrix](MATRIX.md).
 - [x] Read notes from `inbox.txt`
 - [x] Load topics and keywords from `topics.txt`
 - [x] Match each note to a topic by keyword
